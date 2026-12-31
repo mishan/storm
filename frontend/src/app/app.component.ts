@@ -1,7 +1,7 @@
 import {Component} from '@angular/core';
 import {BehaviorSubject, combineLatest, EMPTY, forkJoin, Observable, of, timer} from 'rxjs';
-import {catchError, filter, mergeMap, switchMap} from 'rxjs/operators';
-import {ApiService, DiskSpace, Hash, SessionStatus, State, Torrent, ViewTorrent} from './api.service';
+import {catchError, delay, filter, mergeMap, retryWhen, switchMap, tap} from 'rxjs/operators';
+import {ApiException, ApiService, DiskSpace, Hash, SessionStatus, State, Torrent, ViewTorrent} from './api.service';
 import {SelectItem} from 'primeng/api';
 import {FocusService} from './focus.service';
 import {DialogService} from 'primeng/dynamicdialog';
@@ -111,6 +111,8 @@ export class AppComponent {
   torrentsInView: ViewTorrent[];
 
   connected = true;
+  // Refused by a sign-in proxy in front of Storm
+  signedOut = false;
   lastEtag: string;
 
   get$: BehaviorSubject<OptionalState>;
@@ -152,7 +154,13 @@ export class AppComponent {
 
     // Ensure the label plugin is enabled
     const labelPluginEnabled$ = this.api.plugins().pipe(
+      retryWhen(errors => errors.pipe(
+        tap(err => this.onDisconnected(err)),
+        delay(interval)
+      )),
       switchMap(plugins => {
+        this.connected = true;
+        this.signedOut = false;
         const ok = plugins.findIndex(name => name === 'Label') > -1;
         if (ok) {
           return of(true);
@@ -172,7 +180,7 @@ export class AppComponent {
       mergeMap(([_, focus, state]) => this.api.viewUpdate(this.lastEtag, state).pipe(
         catchError(err => {
           console.error('Connection error', err);
-          this.connected = false;
+          this.onDisconnected(err);
           this.lastEtag = null;
           return EMPTY;
         }),
@@ -180,6 +188,7 @@ export class AppComponent {
     ).subscribe(
       response => {
         this.connected = true;
+        this.signedOut = false;
         this.sessionStatus = response.Session;
         this.diskSpace = {FreeBytes: response.DiskFree};
         this.torrents = response.Torrents;
@@ -206,6 +215,11 @@ export class AppComponent {
   onSearch(text: string): void {
     this.searchText = text;
     this.updateView();
+  }
+
+  private onDisconnected(err: ApiException): void {
+    this.connected = false;
+    this.signedOut = err.status === 403;
   }
 
   public trackBy(index: number, torrent: Hash): string {

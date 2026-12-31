@@ -1,4 +1,7 @@
-<div class="t-connectivity" [class.connected]="connected" [class.disconnected]="!connected"
-     [class.transition]="animate" [class.transition-closing]="closing" *ngIf="$visible | async">
-  <span>{{ connected ? 'connected' : 'not connected'}}</span>
+<div role="status">
+  <div class="t-connectivity" [class.connected]="connected" [class.disconnected]="!connected"
+       [class.transition]="animate" [class.transition-closing]="closing" *ngIf="$visible | async">
+    <button *ngIf="signedOut else status" type="button" (click)="signIn()">Signed out. Tap to sign in</button>
+    <ng-template #status><span>{{ connected ? 'connected' : 'not connected'}}</span></ng-template>
+  </div>
 </div>
