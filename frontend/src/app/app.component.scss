@@ -1,3 +1,9 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
 .p-menubar {
   padding: .5rem 1rem;
   position: sticky;
@@ -110,7 +116,7 @@ t-breakpoint-overlay {
 }
 
 .t-bottom-bar {
-  position: fixed;
+  position: sticky;
   bottom: 0;
-  width: 100%;
+  margin-top: auto;
 }
