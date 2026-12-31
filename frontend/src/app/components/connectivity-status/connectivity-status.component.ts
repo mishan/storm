@@ -9,6 +9,7 @@ import {map, switchMap, tap} from 'rxjs/operators';
 })
 export class ConnectivityStatusComponent implements OnChanges {
   @Input('connected') connected: boolean;
+  @Input('signedOut') signedOut: boolean;
 
   $connected: Subject<boolean>;
   $visible: Observable<boolean>;
@@ -46,6 +47,10 @@ export class ConnectivityStatusComponent implements OnChanges {
         );
       })
     );
+  }
+
+  public signIn(): void {
+    window.location.reload();
   }
 
   ngOnChanges(changes: SimpleChanges): void {

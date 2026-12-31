@@ -3,11 +3,21 @@
   position: fixed;
   bottom: 0;
   width: 100%;
-  z-index: 1000;
+  // Above dialogs, which count up from 1100
+  z-index: 5000;
   text-align: center;
   padding: .2rem;
   color: #fff;
   font-weight: 600;
+
+  & button {
+    width: 100%;
+    padding: .8rem;
+    border: none;
+    background: none;
+    color: inherit;
+    font: inherit;
+  }
 
   &.connected {
     background-color: #5ab132;
