@@ -13,7 +13,7 @@ export class TorrentLabelComponent {
   constructor(private editLabelService: TorrentEditLabelService) { }
 
   onUpdateLabel(): void {
-    this.editLabelService.open(this.hash, this.label).subscribe(
+    this.editLabelService.open([this.hash], this.label).subscribe(
       newLabel => this.label = newLabel
     )
   }

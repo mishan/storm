@@ -2,7 +2,8 @@
   ∞
 </ng-template>
 
-<div class="p-card p-component t-state-{{torrent.State}}">
+<div class="p-card p-component t-state-{{torrent.State}}"
+     [class.t-selecting]="selecting" [class.t-selected]="selected" (click)="onClick($event)">
   <div class="p-card-body">
     <div class="p-d-flex p-flex-column p-flex-md-row" style="padding: 0">
       <div class="p-d-flex p-flex-column p-col-12 t-heading">
@@ -56,12 +57,14 @@
       </div>
 
       <div class="t-controls">
+        <input type="checkbox" class="t-select" [checked]="selected" [attr.aria-label]="'Select ' + torrent.Name"
+               (change)="toggleSelected.emit()">
         <button pButton pRipple (click)="onChangeState()" type="button"
                 [icon]="torrent.State == 'Paused' ? 'fas fa-play' : 'fas fa-pause'"
                 class="p-button-text"
                 [pTooltip]="torrent.State == 'Paused' ? 'Resume' : 'Pause'"></button>
 
-        <t-delete-torrent-overlay #remove [torrents]="[hash]"
+        <t-delete-torrent-overlay #remove [torrents]="[hash]" [closed]="selecting"
                                   (removed)="removed.emit($event)"></t-delete-torrent-overlay>
         <button pButton pRipple (click)="remove.toggle($event)" type="button" icon="far fa-trash-alt"
                 class="p-button-text p-button-danger"

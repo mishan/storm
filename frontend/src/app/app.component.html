@@ -1,6 +1,22 @@
-<div class="p-menubar p-d-flex p-flex-row p-align-center p-justify-between p-flex-nowrap">
+<div class="p-menubar p-d-flex p-flex-row p-align-center p-justify-between p-flex-nowrap"
+     [class.t-selecting]="selected.length">
 
-  <t-breakpoint-overlay icon="fas fa-bars" styleClass="t-button-overlay">
+  <div class="t-select-bar" *ngIf="selected.length" role="toolbar" aria-label="Selected torrents">
+    <button pButton pRipple type="button" icon="fas fa-times" (click)="select([])"
+            title="Cancel"></button>
+    <span role="status">{{selected.length}} selected</span>
+    <button pButton pRipple type="button" icon="fas fa-play" (click)="onToggleInView('resume', selected)"
+            [disabled]="!anySelected('Paused')" title="Resume"></button>
+    <button pButton pRipple type="button" icon="fas fa-pause" (click)="onToggleInView('pause', selected)"
+            [disabled]="!anySelected('Paused', false)" title="Pause"></button>
+    <button pButton pRipple type="button" icon="fas fa-tag" (click)="onLabelSelected()"
+            title="Label"></button>
+    <button pButton pRipple type="button" icon="far fa-trash-alt" class="p-button-danger"
+            (click)="removeSelected.toggle($event)" title="Remove"></button>
+    <t-delete-torrent-overlay #removeSelected [torrents]="hashesSelected"></t-delete-torrent-overlay>
+  </div>
+
+  <t-breakpoint-overlay [closed]="selected.length > 0" icon="fas fa-bars" styleClass="t-button-overlay">
     <button pButton pRipple (click)="menu.toggle($event)" icon="fas fa-plus" class="t-button-alt"
             pTooltip="Add Torrent"></button>
     <t-add-torrent-menu #menu></t-add-torrent-menu>
@@ -12,7 +28,7 @@
             [icon]="stateInView === 'Paused' ? 'fas fa-play' : 'fas fa-pause'"
     ></button>
 
-    <t-delete-torrent-overlay #remove [torrents]="hashesInView"></t-delete-torrent-overlay>
+    <t-delete-torrent-overlay #remove [torrents]="hashesInView" [closed]="selected.length > 0"></t-delete-torrent-overlay>
     <button pButton pRipple (click)="remove.toggle($event)" type="button" icon="far fa-trash-alt"
             [disabled]="empty"
 
@@ -23,7 +39,7 @@
 
   <t-torrent-search (search)="onSearch($event)"></t-torrent-search>
 
-  <t-breakpoint-overlay icon="fas fa-filter" [contentActivated]="(get$ | async) !== null" styleClass="t-filter-overlay">
+  <t-breakpoint-overlay [closed]="selected.length > 0" icon="fas fa-filter" [contentActivated]="(get$ | async) !== null" styleClass="t-filter-overlay">
     <div class="t-sort-option">
       <p-dropdown class="t-filter-input" [options]="sortOptions" appendTo="body"
                   [(ngModel)]="sortByField" placeholder="Sort"></p-dropdown>
@@ -53,11 +69,13 @@
 </ng-template>
 
 <ng-container *ngIf="torrentsInView as result; else displayNotLoaded">
-  <div class="layout-content">
+  <div class="layout-content" (tLongPress)="onLongPress($event)">
     <div class="p-grid">
       <div class="p-col-12"
            *ngFor="let item of result | orderBy: sortByField : sortReverse ; trackBy: trackBy">
-        <t-torrent [torrent]="item" [hash]="item.Hash" [label]="item.Label"></t-torrent>
+        <t-torrent [torrent]="item" [hash]="item.Hash" [attr.data-hash]="item.Hash" [label]="item.Label"
+                   [selecting]="selected.length > 0" [selected]="hashesSelected.includes(item.Hash)"
+                   (toggleSelected)="onToggleSelected(item.Hash)"></t-torrent>
       </div>
     </div>
   </div>

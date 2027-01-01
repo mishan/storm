@@ -1,8 +1,8 @@
 import {Component, Injectable} from '@angular/core';
 import {DialogService, DynamicDialogConfig, DynamicDialogRef} from "primeng/dynamicdialog";
 import {ApiService} from "../../api.service";
-import {BehaviorSubject, combineLatest, EMPTY, Observable, of} from "rxjs";
-import {catchError, delay, map, shareReplay, switchMap} from "rxjs/operators";
+import {BehaviorSubject, combineLatest, EMPTY, from, Observable, of} from "rxjs";
+import {catchError, concatMap, delay, filter, finalize, map, mapTo, shareReplay, switchMap, toArray} from "rxjs/operators";
 
 interface LabelSuggestion {
   value: string;
@@ -16,7 +16,10 @@ interface LabelSuggestion {
   styleUrls: ['./torrent-edit-label-dialog.component.scss']
 })
 export class TorrentEditLabelDialogComponent {
-  id: string
+  ids: string[];
+  // How many could not be labeled, of how many
+  failed: [number, number];
+  saving = false;
   label: string;
   initialLabel: string;
 
@@ -26,7 +29,7 @@ export class TorrentEditLabelDialogComponent {
   suggestions$: Observable<LabelSuggestion[]>;
 
   constructor(private ref: DynamicDialogRef, config: DynamicDialogConfig, private api: ApiService) {
-    this.id = config.data.id;
+    this.ids = config.data.ids;
     this.label = '';
     this.initialLabel = config.data.currentLabel ? config.data.currentLabel : '';
 
@@ -67,8 +70,8 @@ export class TorrentEditLabelDialogComponent {
           suggestions.push({value: preparedQuery, new: true, clear: false})
         }
 
-        // If there was an initial label, then suggest clearing it
-        if (!!this.initialLabel) {
+        // If there was an initial label, or several torrents may have different ones, then suggest clearing it
+        if (!!this.initialLabel || this.ids.length > 1) {
           suggestions.push({value: '', new: false, clear: true})
         }
 
@@ -77,8 +80,9 @@ export class TorrentEditLabelDialogComponent {
     )
   }
 
-  onDeleteLabel($event: { preventDefault: () => void }, name: string): void {
-    $event.preventDefault();
+  onDeleteLabel($event: Event, name: string): void {
+    // The button that applies the label is around this one
+    $event.stopPropagation();
 
     this.api.deleteLabel(name).subscribe(
       _ => {
@@ -97,11 +101,12 @@ export class TorrentEditLabelDialogComponent {
 
   onApplySuggestion(suggestion: LabelSuggestion): void {
     // Do nothing if the label is unchanged
-    if (suggestion.value === this.initialLabel && !suggestion.new) {
+    if (suggestion.value === this.initialLabel && !suggestion.new && !suggestion.clear) {
       this.ref.close();
       return;
     }
 
+    this.saving = true;
     let prep$: Observable<void> = of(null)
 
     // If the label is not empty then check it is not one of the existing labels
@@ -113,9 +118,28 @@ export class TorrentEditLabelDialogComponent {
     }
 
     prep$.pipe(
-      switchMap(_ => this.api.setTorrentLabel(this.id, {Label: suggestion.value}))
+      switchMap(_ => from(this.ids)),
+      concatMap(id => this.api.setTorrentLabel(id, {Label: suggestion.value}).pipe(
+        mapTo(null),
+        // One that fails must not stop the others
+        catchError(() => of(id))
+      )),
+      filter(failedId => failedId !== null),
+      toArray(),
+      finalize(() => {
+        this.saving = false;
+        this.refresh$.next(null);
+      })
     ).subscribe(
-      _ => this.ref.close(suggestion.value)
+      failed => {
+        if (!failed.length) {
+          this.ref.close(suggestion.value);
+          return;
+        }
+
+        this.failed = [failed.length, this.ids.length];
+        this.ids = failed;
+      }
     )
   }
 }
@@ -127,16 +151,16 @@ export class TorrentEditLabelService {
   constructor(private dialogService: DialogService) {
   }
 
-  public open(id: string, currentLabel?: string): Observable<string> {
+  public open(ids: string[], currentLabel?: string): Observable<string> {
     const ref = this.dialogService.open(TorrentEditLabelDialogComponent, {
-      header: 'Edit Label',
+      header: ids.length > 1 ? `Label ${ids.length} torrents` : 'Edit Label',
       showHeader: true,
       closable: true,
       closeOnEscape: true,
       dismissableMask: true,
       styleClass: 't-dialog-responsive',
       data: {
-        id,
+        ids,
         currentLabel,
       }
     });

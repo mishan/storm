@@ -47,6 +47,10 @@
   --t-card: #3a323c;
 }
 
+.t-selected {
+  --t-card: #3b2c46;
+}
+
 .p-card {
   background: var(--t-card);
 }

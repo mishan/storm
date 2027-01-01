@@ -1,6 +1,6 @@
 <ng-template #useExistingLabel let-suggestion>
   <span class="t-existing-label">Use <b>{{suggestion.value}}</b></span>
-  <button pButton type=button (click)="onDeleteLabel($event, suggestion.value)" pTooltip="Delete this label"
+  <button pButton type=button (click)="onDeleteLabel($event, suggestion.value)" title="Delete this label"
           icon="far fa-trash-alt" class="t-delete-label-button p-button-rounded p-button-text p-button-sm"></button>
 </ng-template>
 
@@ -9,7 +9,7 @@
 </ng-template>
 
 <ng-template #clearCurrentLabel>
-  <span class="t-new-label">Clear the current label <b>{{initialLabel}}</b></span>
+  <span class="t-new-label">{{initialLabel ? 'Clear the current label' : 'Clear their labels'}} <b>{{initialLabel}}</b></span>
 </ng-template>
 
 
@@ -20,9 +20,10 @@
   </div>
 
   <div class="p-col-12">
+    <p *ngIf="failed" role="alert">Couldn't label {{failed[0]}} of {{failed[1]}}. Try again?</p>
     <button *ngFor="let suggestion of suggestions$ | async"
             class="p-button p-component p-d-flex p-flex-row p-justify-between t-suggestion-button" type="button"
-            (click)="onApplySuggestion(suggestion)">
+            [disabled]="saving" (click)="onApplySuggestion(suggestion)">
       <ng-container
         [ngTemplateOutlet]="suggestion.new ? createNewLabel : suggestion.clear ? clearCurrentLabel : useExistingLabel"
         [ngTemplateOutletContext]="{$implicit: suggestion}">
