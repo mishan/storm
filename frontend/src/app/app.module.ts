@@ -5,14 +5,12 @@ import {AppComponent} from './app.component';
 import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
 import {TorrentStateComponent} from './components/torrent-state/torrent-state.component';
 import {TorrentComponent} from './components/torrent/torrent.component';
-import {ProgressBarModule} from 'primeng/progressbar';
 import {NgxFilesizeModule} from 'ngx-filesize';
 import {ButtonModule} from 'primeng/button';
 import {RippleModule} from 'primeng/ripple';
 import {TooltipModule} from 'primeng/tooltip';
 import {HTTP_INTERCEPTORS, HttpClientModule} from '@angular/common/http';
 import {ApiInterceptor, AuthInterceptor} from './api.service';
-import {DropdownModule} from 'primeng/dropdown';
 import {OrderByPipe} from './order-by.pipe';
 import {FormsModule} from '@angular/forms';
 import {OverlayPanelModule} from 'primeng/overlaypanel';
@@ -27,9 +25,6 @@ import {
 } from './components/add-torrent-menu/add-torrent-magnet-input/add-torrent-magnet-input.component';
 import {InputTextModule} from 'primeng/inputtext';
 import {AddTorrentConfigComponent} from './components/add-torrent-menu/add-torrent-config/add-torrent-config.component';
-import {AccordionModule} from 'primeng/accordion';
-import {InputNumberModule} from 'primeng/inputnumber';
-import {CheckboxModule} from 'primeng/checkbox';
 import {TorrentDetailsDialogComponent} from './components/torrent-details-dialog/torrent-details-dialog.component';
 import {
   AddTorrentUrlInputComponent
@@ -49,11 +44,11 @@ import {
   TorrentEditLabelDialogComponent
 } from './components/torrent-edit-label-dialog/torrent-edit-label-dialog.component';
 import {PluginEnableComponent} from './components/plugin-enable/plugin-enable.component';
-import {MultiSelectModule} from 'primeng/multiselect';
 import { ActivityMarkerComponent } from './components/activity-marker/activity-marker.component';
 import { ApiKeyDialogComponent } from './components/api-key-dialog/api-key-dialog.component';
 import { SessionStatusComponent } from './components/session-status/session-status.component';
-import { DialogNameDirective, NameDirective, PanelFocusDirective } from './a11y.directives';
+import { DialogNameDirective, PanelFocusDirective } from './a11y.directives';
+import { NumberFieldDirective } from './number-field.directive';
 import { LongPressDirective } from './long-press.directive';
 
 // @ts-ignore
@@ -81,7 +76,7 @@ import { LongPressDirective } from './long-press.directive';
     ApiKeyDialogComponent,
     SessionStatusComponent,
     LongPressDirective,
-    NameDirective,
+    NumberFieldDirective,
     DialogNameDirective,
     PanelFocusDirective,
   ],
@@ -91,24 +86,18 @@ import { LongPressDirective } from './long-press.directive';
     HttpClientModule,
 
     NgxFilesizeModule,
-    ProgressBarModule,
     MenuModule,
     ButtonModule,
     RippleModule,
     TooltipModule,
-    DropdownModule,
     FormsModule,
     OverlayPanelModule,
     ProgressSpinnerModule,
     DynamicDialogModule,
     MomentModule,
     InputTextModule,
-    AccordionModule,
-    InputNumberModule,
-    CheckboxModule,
     MessagesModule,
     FileUploadModule,
-    MultiSelectModule,
   ],
   entryComponents: [],
   providers: [

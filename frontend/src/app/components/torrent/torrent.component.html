@@ -21,9 +21,11 @@
     </div>
 
     <div class="t-bar" *ngIf="torrent.Progress < 100">
-      <p-progressBar tName="Progress" [value]="torrent.Progress | number: '1.0-2'">
-
-      </p-progressBar>
+      <div class="t-progress" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100"
+           [attr.aria-valuenow]="torrent.Progress | number: '1.0-2'">
+        <div [style.width.%]="torrent.Progress"></div>
+        <span>{{torrent.Progress | number: '1.0-2'}}%</span>
+      </div>
     </div>
 
     <div class="p-d-flex p-flex-row p-justify-between t-details">

@@ -21,11 +21,7 @@
 }
 
 .t-select {
-  width: 24px;
-  height: 24px;
   margin: 0 10px;
-  color-scheme: dark;
-  accent-color: var(--t-title);
 }
 
 // On a touch screen, a long press selects. The checkbox is there for screen readers, and shows once selecting
@@ -78,6 +74,29 @@
 
 .t-bar {
   padding: .2rem .4rem;
+}
+
+.t-progress {
+  position: relative;
+  height: 1.5rem;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #3a4757;
+  color: #fff;
+  font-size: .8rem;
+  line-height: 1.5rem;
+  text-align: center;
+
+  & div {
+    position: absolute;
+    height: 100%;
+    background: var(--t-state-fill);
+    transition: width 1s ease-in-out;
+  }
+
+  & span {
+    position: relative;
+  }
 }
 
 .t-size {

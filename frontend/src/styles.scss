@@ -76,26 +76,20 @@ body {
   font-size: .9rem;
 }
 
-.p-progressbar {
-  background: #3a4757;
+select, input {
+  color-scheme: dark;
+  accent-color: var(--t-title);
 }
 
-.p-progressbar.p-progressbar-determinate .p-progressbar-value {
-  background: var(--t-state-fill);
-  font-size: .8rem;
-  // So that the label is placed in the whole bar, not in the part that is filled
-  position: static;
+// PrimeNG's text field look takes the arrow away
+select.p-inputtext {
+  appearance: auto;
 }
 
-.p-progressbar .p-progressbar-label {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  align-items: center;
-  justify-content: center;
-  color: #fff;
+input[type=checkbox] {
+  flex: none;
+  width: 24px;
+  height: 24px;
 }
 
 

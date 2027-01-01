@@ -45,8 +45,9 @@
 
   <t-breakpoint-overlay [closed]="selected.length > 0" label="Sort and filter" icon="fas fa-filter" [contentActivated]="(get$ | async) !== null" styleClass="t-filter-overlay">
     <div class="t-sort-option">
-      <p-dropdown tName="Sort by" class="t-filter-input" [options]="sortOptions" appendTo="body"
-                  [(ngModel)]="sortByField" placeholder="Sort"></p-dropdown>
+      <select pInputText class="t-filter-input" aria-label="Sort by" [(ngModel)]="sortByField">
+        <option *ngFor="let option of sortOptions" [ngValue]="option.value">{{option.label}}</option>
+      </select>
       <button pButton pRipple (click)="sortReverse = !sortReverse" type="button" class="t-sort-button"
               [icon]="sortReverse ? 'fas fa-sort-amount-up' : 'fas fa-sort-amount-down-alt'"
               [pTooltip]="sortReverse ? 'Sort descending': 'Sort ascending'"
@@ -54,8 +55,9 @@
       ></button>
     </div>
 
-    <p-dropdown tName="State" class="t-filter-input" [options]="filterStatesOptions" appendTo="body"
-                (onChange)="get$.next($event.value)" placeholder="State"></p-dropdown>
+    <select pInputText class="t-filter-input" aria-label="State" [ngModel]="get$ | async" (ngModelChange)="get$.next($event)">
+      <option *ngFor="let option of filterStatesOptions" [ngValue]="option.value">{{option.label}}</option>
+    </select>
   </t-breakpoint-overlay>
 </div>
 

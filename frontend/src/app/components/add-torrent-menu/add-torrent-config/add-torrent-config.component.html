@@ -13,103 +13,90 @@
 <!--MoveCompletedPath?: string;-->
 <!--AddPaused?: boolean;-->
 
-<p-accordion>
-  <p-accordionTab header="Torrent Options" [selected]="false">
-    <ng-template pTemplate="content">
-      <div class="p-grid p-fluid">
-        <div class="p-field p-col-12 p-md-3">
-          <label for="o-maxDownloadSpeed">Max Download Speed</label>
-          <p-inputNumber inputId="o-maxDownloadSpeed" [(ngModel)]="config.MaxDownloadSpeed" [min]="-1"
-                         placeholder="KB/s"></p-inputNumber>
-        </div>
+<details>
+  <summary>Torrent Options</summary>
+  <div class="p-grid p-fluid">
+    <div class="p-field p-col-12 p-md-3">
+      <label for="o-maxDownloadSpeed">Max Download Speed</label>
+      <input pInputText type="number" id="o-maxDownloadSpeed" [(ngModel)]="config.MaxDownloadSpeed" [min]="-1"
+                     placeholder="KB/s">
+    </div>
 
-        <div class="p-field p-col-12 p-md-3">
-          <label for="o-maxUploadSpeed">Max Upload Speed</label>
-          <p-inputNumber inputId="o-maxUploadSpeed" [(ngModel)]="config.MaxUploadSpeed" [min]="-1"
-                         placeholder="KB/s"></p-inputNumber>
-        </div>
-      </div>
+    <div class="p-field p-col-12 p-md-3">
+      <label for="o-maxUploadSpeed">Max Upload Speed</label>
+      <input pInputText type="number" id="o-maxUploadSpeed" [(ngModel)]="config.MaxUploadSpeed" [min]="-1"
+                     placeholder="KB/s">
+    </div>
+  </div>
 
-      <div class="p-grid p-fluid">
-        <div class="p-field-checkbox p-col-12 p-md-3">
-          <p-checkbox inputId="o-addPaused" binary="true" [(ngModel)]="config.AddPaused">
-          </p-checkbox>
-          <label for="o-addPaused">Add Paused</label>
-        </div>
+  <div class="p-grid p-fluid">
+    <div class="p-field-checkbox p-col-12 p-md-3">
+      <input type="checkbox" id="o-addPaused" [(ngModel)]="config.AddPaused">
+      <label for="o-addPaused">Add Paused</label>
+    </div>
 
-        <div class="p-field p-col-12 p-md-3">
-          <label for="o-maxConnections">Max Connections</label>
-          <p-inputNumber inputId="o-maxConnections" [(ngModel)]="config.MaxConnections">
-          </p-inputNumber>
-        </div>
+    <div class="p-field p-col-12 p-md-3">
+      <label for="o-maxConnections">Max Connections</label>
+      <input pInputText type="number" id="o-maxConnections" [(ngModel)]="config.MaxConnections">
+    </div>
 
-        <div class="p-field p-col-12 p-md-3">
-          <label for="o-maxUploadSlots">Max Upload Slots</label>
-          <p-inputNumber inputId="o-maxUploadSlots" [(ngModel)]="config.MaxUploadSlots">
-          </p-inputNumber>
-        </div>
+    <div class="p-field p-col-12 p-md-3">
+      <label for="o-maxUploadSlots">Max Upload Slots</label>
+      <input pInputText type="number" id="o-maxUploadSlots" [(ngModel)]="config.MaxUploadSlots">
+    </div>
 
-        <div class="p-field-checkbox p-col-12 p-md-3">
-          <p-checkbox inputId="o-firstLastPieces" binary="true" [(ngModel)]="config.PrioritizeFirstLastPieces">
-          </p-checkbox>
-          <label for="o-firstLastPieces">Prioritise First and Last Pieces</label>
-        </div>
+    <div class="p-field-checkbox p-col-12 p-md-3">
+      <input type="checkbox" id="o-firstLastPieces" [(ngModel)]="config.PrioritizeFirstLastPieces">
+      <label for="o-firstLastPieces">Prioritise First and Last Pieces</label>
+    </div>
 
-        <div class="p-field-checkbox p-col-12 p-md-3">
-          <p-checkbox inputId="o-preAllocate" binary="true" [(ngModel)]="config.PreAllocateStorage">
-          </p-checkbox>
-          <label for="o-preAllocate">Pre-Allocate Storage</label>
-        </div>
+    <div class="p-field-checkbox p-col-12 p-md-3">
+      <input type="checkbox" id="o-preAllocate" [(ngModel)]="config.PreAllocateStorage">
+      <label for="o-preAllocate">Pre-Allocate Storage</label>
+    </div>
 
-      </div>
-      <div class="p-grid p-fluid">
-        <div class="p-field-checkbox p-col-12 p-md-3">
-          <p-checkbox inputId="o-stopAtRatio" binary="true" [(ngModel)]="config.StopAtRatio"
-                      (ngModelChange)="unsetFields($event, 'StopAtRatio', 'StopRatio', 'RemoveAtRatio')">
-          </p-checkbox>
-          <label for="o-stopAtRatio">Stop At Ratio</label>
+  </div>
+  <div class="p-grid p-fluid">
+    <div class="p-field-checkbox p-col-12 p-md-3">
+      <input type="checkbox" id="o-stopAtRatio" [(ngModel)]="config.StopAtRatio"
+                  (ngModelChange)="unsetFields($event, 'StopAtRatio', 'StopRatio', 'RemoveAtRatio')">
+      <label for="o-stopAtRatio">Stop At Ratio</label>
 
-        </div>
+    </div>
 
-        <div class="p-field p-col-12 p-md-3">
-          <label for="o-stopRatio">Stop Ratio</label>
-          <p-inputNumber inputId="o-stopRatio" [(ngModel)]="config.StopRatio" [disabled]="!config.StopAtRatio">
-          </p-inputNumber>
-        </div>
+    <div class="p-field p-col-12 p-md-3">
+      <label for="o-stopRatio">Stop Ratio</label>
+      <input pInputText type="number" id="o-stopRatio" [(ngModel)]="config.StopRatio" [disabled]="!config.StopAtRatio" step="any">
+    </div>
 
-        <div class="p-field p-col-12 p-md-3">
-          <label for="o-removeAtRatio">Remove At Ratio</label>
-          <p-inputNumber inputId="o-removeAtRatio" [(ngModel)]="config.RemoveAtRatio" [min]="config.StopRatio"
-                         [disabled]="!config.StopRatio && config.StopRatio != 0">
-          </p-inputNumber>
-        </div>
+    <div class="p-field p-col-12 p-md-3">
+      <label for="o-removeAtRatio">Remove At Ratio</label>
+      <input pInputText type="number" id="o-removeAtRatio" [(ngModel)]="config.RemoveAtRatio" [min]="config.StopRatio"
+                     [disabled]="!config.StopRatio && config.StopRatio != 0" step="any">
+    </div>
 
-      </div>
-      <div class="p-grid p-fluid">
+  </div>
+  <div class="p-grid p-fluid">
 
-        <div class="p-field p-col-12">
-          <label for="o-downloadLocation">Download Location</label>
-          <input pInputText id="o-downloadLocation" [(ngModel)]="config.DownloadLocation">
-        </div>
+    <div class="p-field p-col-12">
+      <label for="o-downloadLocation">Download Location</label>
+      <input pInputText id="o-downloadLocation" [(ngModel)]="config.DownloadLocation">
+    </div>
 
-      </div>
-      <div class="p-grid p-fluid">
-        <div class="p-field-checkbox p-col-12 p-md-3">
-          <p-checkbox inputId="o-moveCompleted" binary="true" [(ngModel)]="config.MoveCompleted"
-                      (ngModelChange)="unsetFields($event, 'MoveCompleted', 'MoveCompletedPath')">
-          </p-checkbox>
-          <label for="o-moveCompleted">Move Completed</label>
+  </div>
+  <div class="p-grid p-fluid">
+    <div class="p-field-checkbox p-col-12 p-md-3">
+      <input type="checkbox" id="o-moveCompleted" [(ngModel)]="config.MoveCompleted"
+                  (ngModelChange)="unsetFields($event, 'MoveCompleted', 'MoveCompletedPath')">
+      <label for="o-moveCompleted">Move Completed</label>
 
-        </div>
+    </div>
 
-        <div class="p-field p-col-12 p-md-9">
-          <label for="o-moveCompletedPath">Moved Completed Path</label>
-          <input pInputText id="o-moveCompletedPath" [(ngModel)]="config.MoveCompletedPath"
-                 [disabled]="!config.MoveCompleted">
-        </div>
+    <div class="p-field p-col-12 p-md-9">
+      <label for="o-moveCompletedPath">Moved Completed Path</label>
+      <input pInputText id="o-moveCompletedPath" [(ngModel)]="config.MoveCompletedPath"
+             [disabled]="!config.MoveCompleted">
+    </div>
 
-      </div>
-    </ng-template>
-
-  </p-accordionTab>
-</p-accordion>
+  </div>
+</details>
