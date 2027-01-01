@@ -12,24 +12,6 @@ const giveFocusBack = (to: Element, from: Element): void => {
 };
 
 /**
- * Names the controls and progress bars within a PrimeNG component that takes no name itself
- */
-@Directive({
-  selector: '[tName]'
-})
-export class NameDirective implements AfterViewInit {
-  @Input('tName') name: string;
-
-  constructor(private host: ElementRef<HTMLElement>) {
-  }
-
-  ngAfterViewInit(): void {
-    this.host.nativeElement.querySelectorAll('input, [role=button], [role=progressbar]')
-      .forEach(e => e.setAttribute('aria-label', this.name));
-  }
-}
-
-/**
  * Names the dialog that this is in, and gives the focus back once it closes
  */
 @Directive({
@@ -80,11 +62,10 @@ export class PanelFocusDirective implements OnDestroy {
       container.setAttribute('role', 'dialog');
       container.setAttribute('aria-label', this.opener?.getAttribute('aria-label') || this.opener?.title || '');
       container.addEventListener('keydown', event => {
-        // A dropdown that's open in it goes first. Seen here before the dropdown closes, as this captures
-        if (event.key === 'Escape' && (event.target as Element).getAttribute('aria-expanded') !== 'true') {
+        if (event.key === 'Escape') {
           panel.hide();
         }
-      }, true);
+      });
       // It's moved to the end of the page next, which would take the focus from it
       setTimeout(() => container.focus({preventScroll: true}));
     });

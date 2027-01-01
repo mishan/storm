@@ -69,10 +69,6 @@
 
   & > * {
     width: 100%;
-
-    & .p-dropdown {
-      width: 100%;
-    }
   }
 }
 
@@ -81,9 +77,6 @@
   .p-menubar {
     padding: .5rem;
 
-    & p-dropdown:not(:first-child) {
-      margin-left: 6px;
-    }
   }
 
   .layout-content {
@@ -123,11 +116,9 @@ t-breakpoint-overlay {
   flex-wrap: nowrap;
 
 
-  ::ng-deep & p-dropdown {
+  & .t-filter-input {
     flex-grow: 1;
-    & .p-dropdown {
-      border-radius: 4px 0 0 4px;
-    }
+    border-radius: 4px 0 0 4px;
   }
 
   & .t-sort-button {

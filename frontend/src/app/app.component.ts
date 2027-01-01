@@ -23,6 +23,10 @@ export class AppComponent {
 
   sortOptions: SelectItem<keyof Torrent>[] = [
     {
+      label: 'Sort by',
+      value: null
+    },
+    {
       label: 'State',
       value: 'State'
     },

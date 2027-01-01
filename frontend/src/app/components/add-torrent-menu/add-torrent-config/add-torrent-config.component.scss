@@ -2,3 +2,13 @@
   display: block;
   margin: 1rem 0;
 }
+
+summary {
+  padding: .8rem 0;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.p-field-checkbox label {
+  margin-left: .5rem;
+}
