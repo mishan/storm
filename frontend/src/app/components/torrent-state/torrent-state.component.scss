@@ -1,24 +1,13 @@
 .t-state {
+  color: var(--t-state);
+
   &:before {
-    content: "\f111";
-    font-family: 'Font Awesome 5 Free';
-    font-weight: 400;
+    content: var(--t-state-icon);
+    display: inline-block;
+    width: 1.1em;
     margin-right: 4px;
-  }
-
-  &.t-state-Queued {
-    color: #e0cb45;
-  }
-
-  &.t-state-Downloading {
-    color: #7fd65a;
-  }
-
-  &.t-state-Seeding {
-    color: #8dd0ff;
-  }
-
-  &.t-state-Error {
-    color: var(--t-danger);
+    text-align: center;
+    font-family: 'Font Awesome 5 Free';
+    font-weight: 900;
   }
 }
