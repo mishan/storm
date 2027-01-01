@@ -1,3 +1,64 @@
+:root {
+  --surface-b: #10151b;
+  --t-card: #1c242e;
+  --t-bar: #2a3441;
+  --t-muted: #b4c0cd;
+  --t-danger: #ff8d97;
+  --t-title: #ffa3f5;
+
+  // What a state looks like: its color, the darker one behind white text, and its icon
+  --t-state: var(--t-muted);
+  --t-state-fill: #586675;
+  --t-state-icon: "\f111";
+}
+
+.t-state-Downloading {
+  --t-state: #7fd65a;
+  --t-state-fill: #2f7d32;
+  --t-state-icon: "\f063";
+}
+
+.t-state-Seeding {
+  --t-state: #8dd0ff;
+  --t-state-fill: #2c6cb0;
+  --t-state-icon: "\f062";
+}
+
+.t-state-Paused {
+  --t-state: #ffc44d;
+  --t-state-fill: #8a5a00;
+  --t-state-icon: "\f04c";
+  // This and Error wait on you
+  --t-card: #3a3932;
+}
+
+.t-state-Queued {
+  --t-state-icon: "\f254";
+}
+
+.t-state-Checking {
+  --t-state-icon: "\f2f1";
+}
+
+.t-state-Error {
+  --t-state: var(--t-danger);
+  --t-state-fill: #b03440;
+  --t-state-icon: "\f071";
+  --t-card: #3a323c;
+}
+
+.p-card {
+  background: var(--t-card);
+}
+
+.p-menubar {
+  background: var(--t-bar);
+}
+
+.p-inputtext::placeholder {
+  color: var(--t-muted);
+}
+
 body {
   background-color: var(--surface-b);
   padding: 0;
@@ -11,16 +72,33 @@ body {
   font-size: .9rem;
 }
 
-.p-progressbar .p-progressbar-value {
-  background: #5f6e82;
+.p-progressbar {
+  background: #3a4757;
+}
+
+.p-progressbar.p-progressbar-determinate .p-progressbar-value {
+  background: var(--t-state-fill);
   font-size: .8rem;
+  // So that the label is placed in the whole bar, not in the part that is filled
+  position: static;
+}
+
+.p-progressbar .p-progressbar-label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
 }
 
 
 button.p-button {
   &.t-button-alt {
     background: #445063;
-    color: #a9b5c3;
+    color: #dbe3ec;
 
     &:enabled:hover {
       color: #3f4b5b;
@@ -29,7 +107,7 @@ button.p-button {
   }
 
   &.p-button-text {
-    color: #8495ad;
+    color: #c6d2df;
 
     &:enabled:hover {
       background: rgba(132, 149, 173, 0.04);
@@ -38,11 +116,17 @@ button.p-button {
   }
 
   &.p-button-danger {
-    background: #d45e6a;
+    background: #c43d4b;
+    color: #fff;
     border: none;
   }
 
-  color: #8495ad;
+  &.p-button-danger.p-button-text {
+    background: transparent;
+    color: var(--t-danger);
+  }
+
+  color: #c6d2df;
   background: #3f4b5b;
   border: none;
 

@@ -1,3 +1,7 @@
+.p-card {
+  border-left: 5px solid var(--t-state);
+}
+
 .p-card-body {
   flex-grow: 1;
   margin-right: .4rem;
@@ -7,12 +11,13 @@
     font-size: 1rem;
     word-break: break-word;
     font-weight: 700;
+    color: var(--t-title);
     margin-bottom: 0.2rem;
   }
 
   & .p-card-subtitle {
     font-weight: 400;
-    color: rgba(255, 255, 255, 0.6);
+    color: var(--t-muted);
     margin-bottom: 0.4rem;
   }
 }
@@ -22,40 +27,35 @@
   padding: 0;
 }
 
+.t-heading {
+  padding: 0 .4rem;
+}
+
 .t-bar {
-  flex-grow: 1;
-  justify-content: center;
+  padding: .2rem .4rem;
+}
+
+.t-size {
+  margin-left: auto;
 }
 
 .t-controls {
   text-align: right;
-}
+  white-space: nowrap;
 
-.t-torrent-progress {
-  margin-bottom: 12px;
-  opacity: .6;
-
-  & .spacer {
-    flex-grow: 1;
+  & button {
+    min-width: 44px;
+    min-height: 44px;
   }
-
-  & i {
-    opacity: .4;
-    vertical-align: middle;
-    margin-right: 4px;
-  }
-}
-
-.t-torrent-eta {
-
 }
 
 .t-info {
-  opacity: .4;
+  align-items: center;
+  color: var(--t-muted);
   padding: .4rem;
 
   & span {
-    word-break: break-all;
+    white-space: nowrap;
 
     & i {
       margin-right: 2px;

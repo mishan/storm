@@ -1,7 +1,7 @@
 .t-session-status {
   width: 100%;
-  background: #343e4d;
-  color: rgba(255, 255, 255, 0.5);
+  background: var(--t-bar);
+  color: #dbe3ec;
   padding: 4px 1rem;
   display: flex;
   flex-direction: row;
@@ -11,13 +11,15 @@
   font-size: .9rem;
 
   & > span {
+    white-space: nowrap;
+
     &:not(:last-child) {
       margin-right: 1rem;
     }
   }
 
   & i {
-    opacity: .6;
+    color: var(--t-muted);
     margin-right: 4px;
   }
 }
@@ -26,5 +28,28 @@
 @media only screen and (max-width: 750px) {
   .t-session-status {
     justify-content: center;
+    padding: 8px .8rem;
+  }
+}
+
+@media only screen and (max-width: 600px) {
+  .t-session-status {
+    justify-content: space-between;
+
+    & > span:not(:last-child) {
+      margin-right: .5rem;
+    }
+
+    // All of it is too wide for a phone
+    & .t-session-extra {
+      display: none;
+    }
+  }
+}
+
+@media only screen and (max-width: 359px) {
+  .t-session-status {
+    padding: 8px .4rem;
+    font-size: .75rem;
   }
 }
