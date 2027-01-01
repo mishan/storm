@@ -1,11 +1,11 @@
 <div class="t-session-status">
-  <span><i class="fas fa-users"></i>{{sessionStatus.NumPeers}}/{{sessionStatus.DhtNodes}}</span>
+  <span><i class="fas fa-users"></i>{{sessionStatus.NumPeers}}<span class="t-session-extra">/{{sessionStatus.DhtNodes}}</span></span>
 
-  <span><i class="fas fa-arrow-down"></i>{{sessionStatus.DownloadRate | filesize}}s</span>
-  <span><i class="fas fa-arrow-up"></i>{{sessionStatus.UploadRate | filesize}}s</span>
+  <span><i class="fas fa-arrow-down"></i>{{sessionStatus.DownloadRate | filesize: {round: 1} }}/s</span>
+  <span><i class="fas fa-arrow-up"></i>{{sessionStatus.UploadRate | filesize: {round: 1} }}/s</span>
 
-  <span><i class="fas fa-download"></i>{{sessionStatus.TotalDownload | filesize}}</span>
-  <span><i class="fas fa-upload"></i>{{sessionStatus.TotalUpload | filesize}}</span>
+  <span class="t-session-extra"><i class="fas fa-download"></i>{{sessionStatus.TotalDownload | filesize}}</span>
+  <span class="t-session-extra"><i class="fas fa-upload"></i>{{sessionStatus.TotalUpload | filesize}}</span>
 
-  <span><i class="fas fa-hdd"></i>{{diskSpace?.FreeBytes | filesize}}</span>
+  <span><i class="fas fa-hdd"></i>{{diskSpace?.FreeBytes | filesize: {round: 1} }}</span>
 </div>

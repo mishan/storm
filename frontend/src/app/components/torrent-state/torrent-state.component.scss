@@ -7,11 +7,11 @@
   }
 
   &.t-state-Queued {
-    color: #adaf16;
+    color: #e0cb45;
   }
 
   &.t-state-Downloading {
-    color: #5ab132;
+    color: #7fd65a;
   }
 
   &.t-state-Seeding {
@@ -19,6 +19,6 @@
   }
 
   &.t-state-Error {
-    color: #d45e6a;
+    color: var(--t-danger);
   }
 }

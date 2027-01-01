@@ -1,3 +1,23 @@
+:root {
+  --surface-b: #10151b;
+  --t-card: #1c242e;
+  --t-bar: #2a3441;
+  --t-muted: #b4c0cd;
+  --t-danger: #ff8d97;
+}
+
+.p-card {
+  background: var(--t-card);
+}
+
+.p-menubar {
+  background: var(--t-bar);
+}
+
+.p-inputtext::placeholder {
+  color: var(--t-muted);
+}
+
 body {
   background-color: var(--surface-b);
   padding: 0;
@@ -11,16 +31,33 @@ body {
   font-size: .9rem;
 }
 
-.p-progressbar .p-progressbar-value {
-  background: #5f6e82;
+.p-progressbar {
+  background: #3a4757;
+}
+
+.p-progressbar.p-progressbar-determinate .p-progressbar-value {
+  background: #2c6cb0;
   font-size: .8rem;
+  // So that the label is placed in the whole bar, not in the part that is filled
+  position: static;
+}
+
+.p-progressbar .p-progressbar-label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
 }
 
 
 button.p-button {
   &.t-button-alt {
     background: #445063;
-    color: #a9b5c3;
+    color: #dbe3ec;
 
     &:enabled:hover {
       color: #3f4b5b;
@@ -29,7 +66,7 @@ button.p-button {
   }
 
   &.p-button-text {
-    color: #8495ad;
+    color: #c6d2df;
 
     &:enabled:hover {
       background: rgba(132, 149, 173, 0.04);
@@ -38,11 +75,17 @@ button.p-button {
   }
 
   &.p-button-danger {
-    background: #d45e6a;
+    background: #c43d4b;
+    color: #fff;
     border: none;
   }
 
-  color: #8495ad;
+  &.p-button-danger.p-button-text {
+    background: transparent;
+    color: var(--t-danger);
+  }
+
+  color: #c6d2df;
   background: #3f4b5b;
   border: none;
 
