@@ -1,11 +1,11 @@
 <div class="t-session-status">
-  <span><i class="fas fa-users"></i>{{sessionStatus.NumPeers}}<span class="t-session-extra">/{{sessionStatus.DhtNodes}}</span></span>
+  <span><i class="fas fa-users" role="img" aria-label="Peers"></i>{{sessionStatus.NumPeers}}<span class="t-session-extra">/{{sessionStatus.DhtNodes}}</span></span>
 
-  <span><i class="fas fa-arrow-down"></i>{{sessionStatus.DownloadRate | filesize: {round: 1} }}/s</span>
-  <span><i class="fas fa-arrow-up"></i>{{sessionStatus.UploadRate | filesize: {round: 1} }}/s</span>
+  <span><i class="fas fa-arrow-down" role="img" aria-label="Download speed"></i>{{sessionStatus.DownloadRate | filesize: {round: 1} }}/s</span>
+  <span><i class="fas fa-arrow-up" role="img" aria-label="Upload speed"></i>{{sessionStatus.UploadRate | filesize: {round: 1} }}/s</span>
 
-  <span class="t-session-extra"><i class="fas fa-download"></i>{{sessionStatus.TotalDownload | filesize}}</span>
-  <span class="t-session-extra"><i class="fas fa-upload"></i>{{sessionStatus.TotalUpload | filesize}}</span>
+  <span class="t-session-extra"><i class="fas fa-download" role="img" aria-label="Downloaded"></i>{{sessionStatus.TotalDownload | filesize}}</span>
+  <span class="t-session-extra"><i class="fas fa-upload" role="img" aria-label="Uploaded"></i>{{sessionStatus.TotalUpload | filesize}}</span>
 
-  <span><i class="fas fa-hdd"></i>{{diskSpace?.FreeBytes | filesize: {round: 1} }}</span>
+  <span><i class="fas fa-hdd" role="img" aria-label="Free space"></i>{{diskSpace?.FreeBytes | filesize: {round: 1} }}</span>
 </div>

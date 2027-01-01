@@ -1,9 +1,9 @@
 <span class="p-input-icon-left">
     <i class="fas fa-link"></i>
-    <input type="text" pInputText placeholder="Torrent URL" [(ngModel)]="url" autofocus/>
+    <input type="text" pInputText placeholder="Torrent URL" aria-label="Torrent URL" [(ngModel)]="url" autofocus/>
 </span>
 
-<t-add-torrent-config [config]="config"></t-add-torrent-config>
+<t-add-torrent-config tDialogName="Add torrent" [config]="config"></t-add-torrent-config>
 
 <p-messages [(value)]="errorMessages"></p-messages>
 

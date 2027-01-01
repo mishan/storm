@@ -1,7 +1,6 @@
-<div (click)="onUpdateLabel()" class="t-label-container">
-  <span class="t-label" pTooltip="Torrent label" *ngIf="label else noLabel">{{label}}</span>
-
-</div>
+<button type="button" [disabled]="disabled" (click)="onUpdateLabel()" class="t-label-container" title="Edit label">
+  <span class="t-label" *ngIf="label else noLabel">{{label}}</span>
+</button>
 
 <ng-template #noLabel>
   <span class="t-label-no-label">no label</span>

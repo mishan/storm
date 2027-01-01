@@ -89,7 +89,7 @@
 
         <div class="p-field p-col-12">
           <label for="o-downloadLocation">Download Location</label>
-          <input pInputText inputId="o-downloadLocation" [(ngModel)]="config.DownloadLocation">
+          <input pInputText id="o-downloadLocation" [(ngModel)]="config.DownloadLocation">
         </div>
 
       </div>
@@ -104,7 +104,7 @@
 
         <div class="p-field p-col-12 p-md-9">
           <label for="o-moveCompletedPath">Moved Completed Path</label>
-          <input pInputText inputId="o-moveCompletedPath" [(ngModel)]="config.MoveCompletedPath"
+          <input pInputText id="o-moveCompletedPath" [(ngModel)]="config.MoveCompletedPath"
                  [disabled]="!config.MoveCompleted">
         </div>
 

@@ -8,7 +8,8 @@
   </p-overlayPanel>
 
 
-  <button pButton pRipple (click)="panel.toggle($event)" type="button" [icon]="icon"></button>
+  <button pButton pRipple (click)="panel.toggle($event)" type="button" [icon]="icon"
+          [attr.aria-label]="label"></button>
   <t-activity-marker *ngIf="contentActivated"></t-activity-marker>
 </div>
 

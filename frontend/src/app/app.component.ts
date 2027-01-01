@@ -7,6 +7,7 @@ import {FocusService} from './focus.service';
 import {DialogService} from 'primeng/dynamicdialog';
 import {PluginEnableComponent} from './components/plugin-enable/plugin-enable.component';
 import {TorrentSearchPipe} from './torrent-search.pipe';
+import {TorrentEditLabelService} from './components/torrent-edit-label-dialog/torrent-edit-label-dialog.component';
 
 type OptionalState = State | null;
 
@@ -57,7 +58,7 @@ export class AppComponent {
 
   filterStatesOptions: SelectItem<OptionalState>[] = [
     {
-      label: 'All',
+      label: 'All states',
       value: null,
     },
     {
@@ -109,6 +110,8 @@ export class AppComponent {
   torrents: ViewTorrent[];
   // Torrents matching the current search
   torrentsInView: ViewTorrent[];
+  selected: ViewTorrent[] = [];
+  hashesSelected: string[] = [];
 
   connected = true;
   // Refused by a sign-in proxy in front of Storm
@@ -117,7 +120,8 @@ export class AppComponent {
 
   get$: BehaviorSubject<OptionalState>;
 
-  constructor(private api: ApiService, private focus: FocusService, private dialogService: DialogService) {
+  constructor(private api: ApiService, private focus: FocusService, private dialogService: DialogService,
+              private editLabelService: TorrentEditLabelService) {
     this.get$ = new BehaviorSubject<OptionalState>(null);
     this.refreshInterval(2000);
   }
@@ -210,6 +214,55 @@ export class AppComponent {
     const statesInView = new Set(this.torrentsInView.map(t => t.State));
     const [onlyStateInView] = statesInView.size === 1 ? statesInView : [];
     this.stateInView = onlyStateInView || null;
+    this.select(this.hashesSelected);
+  }
+
+  /**
+   * Selects these torrents and no others.
+   * Any that are not in view are left out, so that nothing unseen is acted on
+   */
+  select(hashes: string[]): void {
+    const [last] = this.hashesSelected;
+    this.selected = this.torrentsInView.filter(t => hashes.includes(t.Hash));
+    this.hashesSelected = this.selected.map(t => t.Hash);
+
+    // The bar goes, and the keyboard's place with it
+    if (!this.selected.length && document.activeElement?.closest('.t-select-bar')) {
+      document.querySelector<HTMLElement>(`[data-hash="${last}"] .t-select`)?.focus({preventScroll: true});
+    }
+  }
+
+  onToggleSelected(hash: string): void {
+    this.select(this.hashesSelected.includes(hash)
+      ? this.hashesSelected.filter(h => h !== hash)
+      : [...this.hashesSelected, hash]);
+  }
+
+  onLongPress(target: Element): void {
+    const hash = target.closest('[data-hash]')?.getAttribute('data-hash');
+    if (hash) {
+      this.onToggleSelected(hash);
+    }
+  }
+
+  private deselect(hashes: string[]): void {
+    this.select(this.hashesSelected.filter(h => !hashes.includes(h)));
+  }
+
+  anySelected(state: State, is = true): boolean {
+    return this.selected.some(t => (t.State === state) === is);
+  }
+
+  onLabelSelected(): void {
+    const labels = new Set(this.selected.map(t => t.Label));
+    const [sharedLabel] = labels.size === 1 ? labels : [];
+
+    const hashes = this.hashesSelected;
+    this.editLabelService.open(hashes, sharedLabel).subscribe(label => {
+      if (label !== sharedLabel) {
+        this.deselect(hashes);
+      }
+    });
   }
 
   onSearch(text: string): void {
@@ -232,6 +285,7 @@ export class AppComponent {
       return;
     }
 
+    const fromSelection = torrents === this.selected;
     let res: Observable<void>;
     switch (targetState) {
       case 'pause':
@@ -243,7 +297,8 @@ export class AppComponent {
     }
 
     res.subscribe(
-      _ => console.log(`torrents in view reached target state ${targetState}`)
+      // Not the whole selection, which may be a new one by now
+      _ => fromSelection && this.deselect(torrents.map(t => t.Hash))
     );
   }
 }

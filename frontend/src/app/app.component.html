@@ -1,8 +1,27 @@
-<div class="p-menubar p-d-flex p-flex-row p-align-center p-justify-between p-flex-nowrap">
+<div class="p-hidden-accessible" role="status">{{selected.length ? selected.length + ' selected' : ''}}</div>
 
-  <t-breakpoint-overlay icon="fas fa-bars" styleClass="t-button-overlay">
+<div role="banner" class="p-menubar p-d-flex p-flex-row p-align-center p-justify-between p-flex-nowrap"
+     [class.t-selecting]="selected.length">
+  <h1 class="p-hidden-accessible">Storm</h1>
+
+  <div class="t-select-bar" *ngIf="selected.length" role="toolbar" aria-label="Selected torrents">
+    <button pButton pRipple type="button" icon="fas fa-times" (click)="select([])"
+            title="Cancel"></button>
+    <span>{{selected.length}} selected</span>
+    <button pButton pRipple type="button" icon="fas fa-play" (click)="onToggleInView('resume', selected)"
+            [disabled]="!anySelected('Paused')" title="Resume"></button>
+    <button pButton pRipple type="button" icon="fas fa-pause" (click)="onToggleInView('pause', selected)"
+            [disabled]="!anySelected('Paused', false)" title="Pause"></button>
+    <button pButton pRipple type="button" icon="fas fa-tag" (click)="onLabelSelected()"
+            title="Label"></button>
+    <button pButton pRipple type="button" icon="far fa-trash-alt" class="p-button-danger"
+            (click)="removeSelected.toggle($event)" title="Remove"></button>
+    <t-delete-torrent-overlay #removeSelected [torrents]="hashesSelected"></t-delete-torrent-overlay>
+  </div>
+
+  <t-breakpoint-overlay [closed]="selected.length > 0" label="Menu" icon="fas fa-bars" styleClass="t-button-overlay">
     <button pButton pRipple (click)="menu.toggle($event)" icon="fas fa-plus" class="t-button-alt"
-            pTooltip="Add Torrent"></button>
+            pTooltip="Add Torrent" aria-label="Add torrent"></button>
     <t-add-torrent-menu #menu></t-add-torrent-menu>
 
     <button pButton pRipple type="button" class="t-menu-button"
@@ -10,30 +29,32 @@
             [disabled]="empty"
             [pTooltip]="stateInView == 'Paused' ? 'Resume' : 'Pause'"
             [icon]="stateInView === 'Paused' ? 'fas fa-play' : 'fas fa-pause'"
+            [attr.aria-label]="stateInView === 'Paused' ? 'Resume all shown' : 'Pause all shown'"
     ></button>
 
-    <t-delete-torrent-overlay #remove [torrents]="hashesInView"></t-delete-torrent-overlay>
+    <t-delete-torrent-overlay #remove [torrents]="hashesInView" [closed]="selected.length > 0"></t-delete-torrent-overlay>
     <button pButton pRipple (click)="remove.toggle($event)" type="button" icon="far fa-trash-alt"
             [disabled]="empty"
 
             class="p-button-danger t-menu-button"
-            pTooltip="Remove Displayed"></button>
+            pTooltip="Remove Displayed" aria-label="Remove all shown"></button>
   </t-breakpoint-overlay>
 
 
   <t-torrent-search (search)="onSearch($event)"></t-torrent-search>
 
-  <t-breakpoint-overlay icon="fas fa-filter" [contentActivated]="(get$ | async) !== null" styleClass="t-filter-overlay">
+  <t-breakpoint-overlay [closed]="selected.length > 0" label="Sort and filter" icon="fas fa-filter" [contentActivated]="(get$ | async) !== null" styleClass="t-filter-overlay">
     <div class="t-sort-option">
-      <p-dropdown class="t-filter-input" [options]="sortOptions" appendTo="body"
+      <p-dropdown tName="Sort by" class="t-filter-input" [options]="sortOptions" appendTo="body"
                   [(ngModel)]="sortByField" placeholder="Sort"></p-dropdown>
       <button pButton pRipple (click)="sortReverse = !sortReverse" type="button" class="t-sort-button"
               [icon]="sortReverse ? 'fas fa-sort-amount-up' : 'fas fa-sort-amount-down-alt'"
               [pTooltip]="sortReverse ? 'Sort descending': 'Sort ascending'"
+              [attr.aria-label]="sortReverse ? 'Sort descending': 'Sort ascending'"
       ></button>
     </div>
 
-    <p-dropdown class="t-filter-input" [options]="filterStatesOptions" appendTo="body"
+    <p-dropdown tName="State" class="t-filter-input" [options]="filterStatesOptions" appendTo="body"
                 (onChange)="get$.next($event.value)" placeholder="State"></p-dropdown>
   </t-breakpoint-overlay>
 </div>
@@ -53,11 +74,13 @@
 </ng-template>
 
 <ng-container *ngIf="torrentsInView as result; else displayNotLoaded">
-  <div class="layout-content">
+  <div role="main" class="layout-content" (tLongPress)="onLongPress($event)">
     <div class="p-grid">
       <div class="p-col-12"
            *ngFor="let item of result | orderBy: sortByField : sortReverse ; trackBy: trackBy">
-        <t-torrent [torrent]="item" [hash]="item.Hash" [label]="item.Label"></t-torrent>
+        <t-torrent [torrent]="item" [hash]="item.Hash" [attr.data-hash]="item.Hash" [label]="item.Label"
+                   [selecting]="selected.length > 0" [selected]="hashesSelected.includes(item.Hash)"
+                   (toggleSelected)="onToggleSelected(item.Hash)"></t-torrent>
       </div>
     </div>
   </div>
@@ -66,7 +89,7 @@
 </ng-container>
 
 
-<div class="t-bottom-bar">
+<div role="contentinfo" class="t-bottom-bar">
   <t-session-status [sessionStatus]="sessionStatus" [diskSpace]="diskSpace"></t-session-status>
 </div>
 

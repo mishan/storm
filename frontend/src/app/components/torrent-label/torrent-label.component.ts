@@ -9,11 +9,12 @@ import {TorrentEditLabelService} from "../torrent-edit-label-dialog/torrent-edit
 export class TorrentLabelComponent {
   @Input('hash') hash: string;
   @Input('label') label: string;
+  @Input() disabled = false;
 
   constructor(private editLabelService: TorrentEditLabelService) { }
 
   onUpdateLabel(): void {
-    this.editLabelService.open(this.hash, this.label).subscribe(
+    this.editLabelService.open([this.hash], this.label).subscribe(
       newLabel => this.label = newLabel
     )
   }

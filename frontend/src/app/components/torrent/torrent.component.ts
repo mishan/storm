@@ -12,6 +12,9 @@ export class TorrentComponent implements OnInit {
   @Input('hash') hash: string;
   @Input('torrent') torrent: Torrent;
   @Input('label') label: string;
+  @Input() selecting = false;
+  @Input() selected = false;
+  @Output() toggleSelected = new EventEmitter<void>();
   @Output('removed') removed = new EventEmitter<boolean>();
 
   constructor(private api: ApiService) {
@@ -35,6 +38,13 @@ export class TorrentComponent implements OnInit {
 
   public onResume(): void {
     this.refreshAfter(this.api.resume(this.hash));
+  }
+
+  public onClick(event: Event): void {
+    // The checkbox tells of its own clicks
+    if (this.selecting && !(event.target as Element).closest('input')) {
+      this.toggleSelected.emit();
+    }
   }
 
   public onChangeState(): void {

@@ -1,5 +1,50 @@
 .p-card {
   border-left: 5px solid var(--t-state);
+
+  &.t-selecting {
+    cursor: pointer;
+    user-select: none;
+
+    & .t-controls button {
+      visibility: hidden;
+      transition: none;
+    }
+
+    & t-torrent-label {
+      pointer-events: none;
+    }
+  }
+
+  &.t-selected {
+    outline: 2px solid var(--t-title);
+  }
+}
+
+.t-select {
+  width: 24px;
+  height: 24px;
+  margin: 0 10px;
+  color-scheme: dark;
+  accent-color: var(--t-title);
+}
+
+// On a touch screen, a long press selects. The checkbox is there for screen readers, and shows once selecting
+@media (hover: none) {
+  .p-card {
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  .t-select {
+    position: absolute;
+    top: 10px;
+    right: 0;
+  }
+
+  .p-card:not(.t-selecting) .t-select:not(:focus-visible) {
+    opacity: 0;
+    pointer-events: none;
+  }
 }
 
 .p-card-body {
@@ -40,12 +85,15 @@
 }
 
 .t-controls {
-  text-align: right;
-  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  position: relative;
 
   & button {
     min-width: 44px;
     min-height: 44px;
+    // Back a little after selecting ends, so that a tap meant to select can't land on them
+    transition: visibility 0s .5s;
   }
 }
 

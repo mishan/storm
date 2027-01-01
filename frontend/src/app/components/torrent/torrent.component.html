@@ -2,16 +2,17 @@
   ∞
 </ng-template>
 
-<div class="p-card p-component t-state-{{torrent.State}}">
+<div class="p-card p-component t-state-{{torrent.State}}"
+     [class.t-selecting]="selecting" [class.t-selected]="selected" (click)="onClick($event)">
   <div class="p-card-body">
     <div class="p-d-flex p-flex-column p-flex-md-row" style="padding: 0">
       <div class="p-d-flex p-flex-column p-col-12 t-heading">
-        <div class="p-card-title">
+        <div class="p-card-title" role="heading" aria-level="2">
           {{torrent.Name}}
         </div>
         <div class="p-card-subtitle t-torrent-detail">
           <t-torrent-state [state]="torrent.State"></t-torrent-state>
-          <t-torrent-label [hash]="hash" [label]="label"></t-torrent-label>
+          <t-torrent-label [hash]="hash" [label]="label" [disabled]="selecting"></t-torrent-label>
           <span class="t-size" pTooltip="Total size">{{torrent.TotalSize | filesize}}</span>
         </div>
       </div>
@@ -20,7 +21,7 @@
     </div>
 
     <div class="t-bar" *ngIf="torrent.Progress < 100">
-      <p-progressBar [value]="torrent.Progress | number: '1.0-2'">
+      <p-progressBar tName="Progress" [value]="torrent.Progress | number: '1.0-2'">
 
       </p-progressBar>
     </div>
@@ -28,44 +29,47 @@
     <div class="p-d-flex p-flex-row p-justify-between t-details">
       <div class="t-info p-d-flex p-flex-row p-flex-wrap">
         <span pTooltip="Download speed" *ngIf="torrent.Progress < 100">
-          <i class="fas fa-download"></i>
+          <i class="fas fa-download" role="img" aria-label="Download speed"></i>
           {{torrent.DownloadPayloadRate | filesize}}/s
         </span>
 
         <span pTooltip="Upload speed">
-          <i class="fas fa-upload"></i>
+          <i class="fas fa-upload" role="img" aria-label="Upload speed"></i>
           {{torrent.UploadPayloadRate | filesize}}/s
         </span>
 
         <span pTooltip="ETA" *ngIf="torrent.Progress < 100 else seedingTime">
-          <i class="far fa-clock"></i>
+          <i class="far fa-clock" role="img" aria-label="ETA"></i>
           <ng-container *ngIf="torrent.ETA else torrentInfinite">
             {{torrent.ETA | amDuration: 'seconds'}}
           </ng-container>
         </span>
 
         <ng-template #seedingTime><span pTooltip="Seeding time">
-          <i class="fas fa-leaf"></i>
+          <i class="fas fa-leaf" role="img" aria-label="Seeding time"></i>
           {{torrent.SeedingTime === 0 ? '0s' : (torrent.SeedingTime | amDuration: 'seconds')}}
         </span></ng-template>
 
         <span pTooltip="Seed ratio">
-          <i class="fas fa-percentage"></i>
+          <i class="fas fa-percentage" role="img" aria-label="Seed ratio"></i>
           {{torrent.Ratio < 0 ? 0 : torrent.Ratio | number : '1.0-2'}}
         </span>
       </div>
 
       <div class="t-controls">
+        <input type="checkbox" class="t-select" [checked]="selected" [attr.aria-label]="'Select ' + torrent.Name"
+               (change)="toggleSelected.emit()">
         <button pButton pRipple (click)="onChangeState()" type="button"
                 [icon]="torrent.State == 'Paused' ? 'fas fa-play' : 'fas fa-pause'"
                 class="p-button-text"
-                [pTooltip]="torrent.State == 'Paused' ? 'Resume' : 'Pause'"></button>
+                [pTooltip]="torrent.State == 'Paused' ? 'Resume' : 'Pause'"
+                [attr.aria-label]="(torrent.State == 'Paused' ? 'Resume ' : 'Pause ') + torrent.Name"></button>
 
-        <t-delete-torrent-overlay #remove [torrents]="[hash]"
+        <t-delete-torrent-overlay #remove [torrents]="[hash]" [closed]="selecting"
                                   (removed)="removed.emit($event)"></t-delete-torrent-overlay>
         <button pButton pRipple (click)="remove.toggle($event)" type="button" icon="far fa-trash-alt"
                 class="p-button-text p-button-danger"
-                pTooltip="Remove"></button>
+                pTooltip="Remove" [attr.aria-label]="'Remove ' + torrent.Name"></button>
       </div>
 
     </div>

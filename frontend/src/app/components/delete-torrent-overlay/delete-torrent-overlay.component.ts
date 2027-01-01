@@ -11,6 +11,13 @@ import {EMPTY, from} from 'rxjs';
 })
 export class DeleteTorrentOverlayComponent {
   @Input('torrents') torrents: string[];
+  // Selecting torrents closes what was asked about others
+  @Input() set closed(closed: boolean) {
+    if (closed) {
+      this.overlay?.hide();
+    }
+  }
+
   @Output('removed') removed = new EventEmitter<boolean>();
 
 
@@ -23,10 +30,14 @@ export class DeleteTorrentOverlayComponent {
   }
 
   public toggle($event): void {
+    this.processing = false;
     this.overlay.toggle($event, $event.target);
   }
 
   onRemove(withData: boolean): void {
+    if (this.processing) {
+      return;
+    }
     this.processing = true;
 
     from(this.torrents).pipe(
@@ -38,7 +49,7 @@ export class DeleteTorrentOverlayComponent {
         })
       )),
       finalize(() => {
-        this.processing = false;
+        // Still processing, as the panel can be pressed while it fades
         this.overlay.hide();
         this.removed.emit(true);
       })

@@ -47,6 +47,10 @@
   --t-card: #3a323c;
 }
 
+.t-selected {
+  --t-card: #3b2c46;
+}
+
 .p-card {
   background: var(--t-card);
 }
@@ -153,6 +157,11 @@ button.p-button {
   .t-dialog-responsive {
     width: 100%
   }
+}
+
+:focus-visible {
+  outline: 2px solid #fff !important;
+  outline-offset: 2px;
 }
 
 .fas, .far {

@@ -18,6 +18,31 @@
     margin-left: 6px;
   }
 
+  // Hidden, not removed, so that a search still shows when the selecting is over
+  &.t-selecting > :not(.t-select-bar):not(h1) {
+    visibility: hidden;
+  }
+
+  & .t-select-bar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    padding: inherit;
+    display: flex;
+    align-items: center;
+
+    & span {
+      flex-grow: 1;
+      margin-left: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    & button:not(:first-child) {
+      margin-left: 6px;
+    }
+  }
+
   t-torrent-search {
     margin: 0 12px;
     flex-grow: 1;
