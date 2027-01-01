@@ -58,7 +58,7 @@ export class AppComponent {
 
   filterStatesOptions: SelectItem<OptionalState>[] = [
     {
-      label: 'All',
+      label: 'All states',
       value: null,
     },
     {
@@ -222,8 +222,14 @@ export class AppComponent {
    * Any that are not in view are left out, so that nothing unseen is acted on
    */
   select(hashes: string[]): void {
+    const [last] = this.hashesSelected;
     this.selected = this.torrentsInView.filter(t => hashes.includes(t.Hash));
     this.hashesSelected = this.selected.map(t => t.Hash);
+
+    // The bar goes, and the keyboard's place with it
+    if (!this.selected.length && document.activeElement?.closest('.t-select-bar')) {
+      document.querySelector<HTMLElement>(`[data-hash="${last}"] .t-select`)?.focus({preventScroll: true});
+    }
   }
 
   onToggleSelected(hash: string): void {
@@ -279,6 +285,7 @@ export class AppComponent {
       return;
     }
 
+    const fromSelection = torrents === this.selected;
     let res: Observable<void>;
     switch (targetState) {
       case 'pause':
@@ -291,7 +298,7 @@ export class AppComponent {
 
     res.subscribe(
       // Not the whole selection, which may be a new one by now
-      _ => this.deselect(torrents.map(t => t.Hash))
+      _ => fromSelection && this.deselect(torrents.map(t => t.Hash))
     );
   }
 }

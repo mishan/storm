@@ -159,6 +159,11 @@ button.p-button {
   }
 }
 
+:focus-visible {
+  outline: 2px solid #fff !important;
+  outline-offset: 2px;
+}
+
 .fas, .far {
   writing-mode: horizontal-tb;
 }

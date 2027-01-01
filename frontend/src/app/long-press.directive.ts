@@ -31,7 +31,7 @@ export class LongPressDirective implements OnDestroy {
     this.end();
     this.swallowClick = false;
     const target = event.target as Element;
-    if (event.pointerType === 'mouse' || !event.isPrimary || target.closest('button, input')) {
+    if (event.pointerType === 'mouse' || !event.isPrimary || target.closest('.p-button, input')) {
       return;
     }
 
@@ -44,7 +44,7 @@ export class LongPressDirective implements OnDestroy {
     // On the document, as an element that is moved during a touch hears no more of it
     document.addEventListener('pointermove', this.onMove);
     document.addEventListener('pointerup', this.end);
-    document.addEventListener('pointercancel', this.end);
+    document.addEventListener('pointercancel', this.onCancel);
   }
 
   // Otherwise the phone opens its own menu over the press
@@ -57,8 +57,14 @@ export class LongPressDirective implements OnDestroy {
 
   private onMove = (event: PointerEvent): void => {
     if (Math.hypot(event.x - this.start.x, event.y - this.start.y) > MOVE_PX) {
-      this.end();
+      this.onCancel();
     }
+  }
+
+  // No click will come
+  private onCancel = (): void => {
+    this.swallowClick = false;
+    this.end();
   }
 
   private end = (): void => {
@@ -66,7 +72,7 @@ export class LongPressDirective implements OnDestroy {
     this.start = null;
     document.removeEventListener('pointermove', this.onMove);
     document.removeEventListener('pointerup', this.end);
-    document.removeEventListener('pointercancel', this.end);
+    document.removeEventListener('pointercancel', this.onCancel);
   }
 
   private onClick = (event: Event): void => {

@@ -11,6 +11,7 @@ import {OverlayPanel} from 'primeng/overlaypanel';
 })
 export class BreakpointOverlayComponent {
   @Input('icon') icon: string;
+  @Input() label: string;
   @Input('styleClass') styleClass: string;
   @Input('contentActivated') contentActivated = false;
 

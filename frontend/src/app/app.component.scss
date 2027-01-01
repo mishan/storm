@@ -19,7 +19,7 @@
   }
 
   // Hidden, not removed, so that a search still shows when the selecting is over
-  &.t-selecting > :not(.t-select-bar) {
+  &.t-selecting > :not(.t-select-bar):not(h1) {
     visibility: hidden;
   }
 

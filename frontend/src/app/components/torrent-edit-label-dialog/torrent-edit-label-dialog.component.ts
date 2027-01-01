@@ -17,6 +17,8 @@ interface LabelSuggestion {
 })
 export class TorrentEditLabelDialogComponent {
   ids: string[];
+  title: string;
+  several: boolean;
   // How many could not be labeled, of how many
   failed: [number, number];
   saving = false;
@@ -30,6 +32,8 @@ export class TorrentEditLabelDialogComponent {
 
   constructor(private ref: DynamicDialogRef, config: DynamicDialogConfig, private api: ApiService) {
     this.ids = config.data.ids;
+    this.title = config.header;
+    this.several = this.ids.length > 1;
     this.label = '';
     this.initialLabel = config.data.currentLabel ? config.data.currentLabel : '';
 
@@ -71,7 +75,7 @@ export class TorrentEditLabelDialogComponent {
         }
 
         // If there was an initial label, or several torrents may have different ones, then suggest clearing it
-        if (!!this.initialLabel || this.ids.length > 1) {
+        if (!!this.initialLabel || this.several) {
           suggestions.push({value: '', new: false, clear: true})
         }
 
@@ -80,10 +84,7 @@ export class TorrentEditLabelDialogComponent {
     )
   }
 
-  onDeleteLabel($event: Event, name: string): void {
-    // The button that applies the label is around this one
-    $event.stopPropagation();
-
+  onDeleteLabel(name: string): void {
     this.api.deleteLabel(name).subscribe(
       _ => {
         if (name === this.label) {

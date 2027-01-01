@@ -21,9 +21,9 @@
 }
 
 .t-select {
-  width: 22px;
-  height: 22px;
-  margin: 0 11px;
+  width: 24px;
+  height: 24px;
+  margin: 0 10px;
   color-scheme: dark;
   accent-color: var(--t-title);
 }
@@ -37,11 +37,11 @@
 
   .t-select {
     position: absolute;
-    top: 11px;
+    top: 10px;
     right: 0;
   }
 
-  .p-card:not(.t-selecting) .t-select {
+  .p-card:not(.t-selecting) .t-select:not(:focus-visible) {
     opacity: 0;
     pointer-events: none;
   }

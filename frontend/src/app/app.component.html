@@ -1,10 +1,13 @@
-<div class="p-menubar p-d-flex p-flex-row p-align-center p-justify-between p-flex-nowrap"
+<div class="p-hidden-accessible" role="status">{{selected.length ? selected.length + ' selected' : ''}}</div>
+
+<div role="banner" class="p-menubar p-d-flex p-flex-row p-align-center p-justify-between p-flex-nowrap"
      [class.t-selecting]="selected.length">
+  <h1 class="p-hidden-accessible">Storm</h1>
 
   <div class="t-select-bar" *ngIf="selected.length" role="toolbar" aria-label="Selected torrents">
     <button pButton pRipple type="button" icon="fas fa-times" (click)="select([])"
             title="Cancel"></button>
-    <span role="status">{{selected.length}} selected</span>
+    <span>{{selected.length}} selected</span>
     <button pButton pRipple type="button" icon="fas fa-play" (click)="onToggleInView('resume', selected)"
             [disabled]="!anySelected('Paused')" title="Resume"></button>
     <button pButton pRipple type="button" icon="fas fa-pause" (click)="onToggleInView('pause', selected)"
@@ -16,9 +19,9 @@
     <t-delete-torrent-overlay #removeSelected [torrents]="hashesSelected"></t-delete-torrent-overlay>
   </div>
 
-  <t-breakpoint-overlay [closed]="selected.length > 0" icon="fas fa-bars" styleClass="t-button-overlay">
+  <t-breakpoint-overlay [closed]="selected.length > 0" label="Menu" icon="fas fa-bars" styleClass="t-button-overlay">
     <button pButton pRipple (click)="menu.toggle($event)" icon="fas fa-plus" class="t-button-alt"
-            pTooltip="Add Torrent"></button>
+            pTooltip="Add Torrent" aria-label="Add torrent"></button>
     <t-add-torrent-menu #menu></t-add-torrent-menu>
 
     <button pButton pRipple type="button" class="t-menu-button"
@@ -26,6 +29,7 @@
             [disabled]="empty"
             [pTooltip]="stateInView == 'Paused' ? 'Resume' : 'Pause'"
             [icon]="stateInView === 'Paused' ? 'fas fa-play' : 'fas fa-pause'"
+            [attr.aria-label]="stateInView === 'Paused' ? 'Resume all shown' : 'Pause all shown'"
     ></button>
 
     <t-delete-torrent-overlay #remove [torrents]="hashesInView" [closed]="selected.length > 0"></t-delete-torrent-overlay>
@@ -33,23 +37,24 @@
             [disabled]="empty"
 
             class="p-button-danger t-menu-button"
-            pTooltip="Remove Displayed"></button>
+            pTooltip="Remove Displayed" aria-label="Remove all shown"></button>
   </t-breakpoint-overlay>
 
 
   <t-torrent-search (search)="onSearch($event)"></t-torrent-search>
 
-  <t-breakpoint-overlay [closed]="selected.length > 0" icon="fas fa-filter" [contentActivated]="(get$ | async) !== null" styleClass="t-filter-overlay">
+  <t-breakpoint-overlay [closed]="selected.length > 0" label="Sort and filter" icon="fas fa-filter" [contentActivated]="(get$ | async) !== null" styleClass="t-filter-overlay">
     <div class="t-sort-option">
-      <p-dropdown class="t-filter-input" [options]="sortOptions" appendTo="body"
+      <p-dropdown tName="Sort by" class="t-filter-input" [options]="sortOptions" appendTo="body"
                   [(ngModel)]="sortByField" placeholder="Sort"></p-dropdown>
       <button pButton pRipple (click)="sortReverse = !sortReverse" type="button" class="t-sort-button"
               [icon]="sortReverse ? 'fas fa-sort-amount-up' : 'fas fa-sort-amount-down-alt'"
               [pTooltip]="sortReverse ? 'Sort descending': 'Sort ascending'"
+              [attr.aria-label]="sortReverse ? 'Sort descending': 'Sort ascending'"
       ></button>
     </div>
 
-    <p-dropdown class="t-filter-input" [options]="filterStatesOptions" appendTo="body"
+    <p-dropdown tName="State" class="t-filter-input" [options]="filterStatesOptions" appendTo="body"
                 (onChange)="get$.next($event.value)" placeholder="State"></p-dropdown>
   </t-breakpoint-overlay>
 </div>
@@ -69,7 +74,7 @@
 </ng-template>
 
 <ng-container *ngIf="torrentsInView as result; else displayNotLoaded">
-  <div class="layout-content" (tLongPress)="onLongPress($event)">
+  <div role="main" class="layout-content" (tLongPress)="onLongPress($event)">
     <div class="p-grid">
       <div class="p-col-12"
            *ngFor="let item of result | orderBy: sortByField : sortReverse ; trackBy: trackBy">
@@ -84,7 +89,7 @@
 </ng-container>
 
 
-<div class="t-bottom-bar">
+<div role="contentinfo" class="t-bottom-bar">
   <t-session-status [sessionStatus]="sessionStatus" [diskSpace]="diskSpace"></t-session-status>
 </div>
 

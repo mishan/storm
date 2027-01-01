@@ -1,5 +1,13 @@
 .t-label-container{
   cursor: pointer;
+  // Tall enough to press, in the same space
+  padding: 4px 0;
+  margin: -4px 0;
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
 }
 
 .t-label-no-label {
