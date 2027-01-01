@@ -5,3 +5,5 @@ cmd/storm/storm
 frontend/node_modules
 frontend/.idea
 frontend/dist
+frontend/browser-tests/node_modules
+frontend/browser-tests/test-results
